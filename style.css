@@ -4,36 +4,56 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: linear-gradient(to bottom right, #e0f2f7, #b3e5fc);
-    color: #333;
+    background: linear-gradient(135deg, #2c3e50, #4a569d, #2c3e50);
+    color: #e0e0e0;
 }
 
 .container {
-    background-color: white;
+    background-color: rgba(24, 32, 45, 0.92);
     padding: 2em 3em;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     text-align: center;
     max-width: 500px;
     width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
 }
 
 h1 {
-    color: #0277bd;
+    color: #4fc3f7;
     margin-bottom: 1em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .visualizer {
-    width: 200px;
-    height: 400px;
+    width: 220px;
+    height: 440px;
     margin: 2em auto;
-    border: 1px solid #b0bec5;
-    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    background-color: #eceff1;
+    background: radial-gradient(circle at center, #2a3a4a, #1a2a3a);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(79, 195, 247, 0.2);
+    position: relative;
+}
+
+.visualizer::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+                rgba(79, 195, 247, 0.1) 0%, 
+                rgba(79, 195, 247, 0) 50%,
+                rgba(79, 195, 247, 0.1) 100%);
+    pointer-events: none;
+    z-index: 1;
 }
 
 #human-svg {
@@ -41,10 +61,11 @@ h1 {
     height: 90%;
     display: block;
     margin: 0 auto;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4));
 }
 
 #body-scalable {
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
     /* transform-origin is set in the SVG's <g> tag */
 }
 
@@ -58,47 +79,74 @@ h1 {
 }
 
 .controls {
-    margin-top: 2em; 
+    margin-top: 2.5em; 
     display: grid; 
     grid-template-columns: 1fr 1fr;
-    gap: 1em 1.5em; 
+    gap: 1.2em 1.5em; 
     align-items: center;
+    background: rgba(30, 40, 55, 0.6);
+    border-radius: 12px;
+    padding: 1.5em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .controls label {
     display: block;
     margin-bottom: 0.2em; 
     font-weight: bold;
-    color: #546e7a; 
+    color: #90caf9; 
     text-align: right; 
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .controls input {
     width: 100%; 
-    padding: 0.7em;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 0.8em;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
     box-sizing: border-box; 
     font-size: 1em;
     text-align: center;
+    color: #e0e0e0;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.controls input:focus {
+    outline: none;
+    border-color: #4fc3f7;
+    box-shadow: 0 0 0 2px rgba(79, 195, 247, 0.3), inset 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 .controls p {
     grid-column: 1 / -1; 
-    margin-top: 1em;
-    font-size: 1.1em;
+    margin-top: 1.2em;
+    font-size: 1.2em;
+    color: #e0e0e0;
 }
 
 #percentageChange {
     font-weight: bold;
-    color: #00796b; 
-    padding: 0.2em 0.4em;
-    border-radius: 4px;
-    background-color: #e0f2f1; 
-    display: inline-block; 
+    color: #4fc3f7; 
+    padding: 0.4em 0.8em;
+    border-radius: 8px;
+    background-color: rgba(79, 195, 247, 0.1); 
+    display: inline-block;
+    box-shadow: 0 2px 10px rgba(79, 195, 247, 0.2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
 }
 
 #percentageChange.invalid {
-    color: #d32f2f; 
-    background-color: #ffcdd2; 
+    color: #ff5252; 
+    background-color: rgba(255, 82, 82, 0.1); 
+    box-shadow: 0 2px 10px rgba(255, 82, 82, 0.2);
+}
+
+@keyframes pulseGlow {
+    0% { filter: drop-shadow(0 0 2px rgba(79, 195, 247, 0.3)); }
+    50% { filter: drop-shadow(0 0 15px rgba(79, 195, 247, 0.5)); }
+    100% { filter: drop-shadow(0 0 2px rgba(79, 195, 247, 0.3)); }
 }

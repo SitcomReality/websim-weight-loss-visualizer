@@ -15,110 +15,225 @@
         <div class="visualizer">
             <svg id="human-svg" viewBox="0 0 100 200" preserveAspectRatio="xMidYMid meet">
                 <defs>
-                    <!-- Enhanced Gradients for more depth -->
-                    <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#5caddd;stop-opacity:1" />
-                        <stop offset="20%" style="stop-color:#4fa3d8;stop-opacity:1" />
-                        <stop offset="50%" style="stop-color:#4298d1;stop-opacity:1" />
-                        <stop offset="80%" style="stop-color:#4fa3d8;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#5caddd;stop-opacity:1" />
+                    <!-- Advanced Gradients with Multiple Color Stops -->
+                    <radialGradient id="torsoGradient" cx="50%" cy="60%" r="80%" fx="50%" fy="40%">
+                        <stop offset="0%" style="stop-color:#4fc3f7;stop-opacity:1" />
+                        <stop offset="40%" style="stop-color:#2196f3;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#1976d2;stop-opacity:1" />
+                    </radialGradient>
+                    
+                    <linearGradient id="limbGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#42a5f5;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#1e88e5;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#1565c0;stop-opacity:1" />
                     </linearGradient>
-                     <linearGradient id="skinGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color:#fdd8a7;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#fcc681;stop-opacity:1" />
+                    
+                    <radialGradient id="skinGradient" cx="50%" cy="50%" r="90%" fx="30%" fy="30%">
+                        <stop offset="0%" style="stop-color:#ffcc80;stop-opacity:1" />
+                        <stop offset="60%" style="stop-color:#ffb74d;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffa726;stop-opacity:1" />
+                    </radialGradient>
+                    
+                    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="2" result="blur" />
+                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                    
+                    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+                        <feOffset in="blur" dx="1" dy="2" result="offsetBlur" />
+                        <feComponentTransfer in="offsetBlur" result="shadow">
+                            <feFuncA type="linear" slope="0.5" />
+                        </feComponentTransfer>
+                        <feMerge>
+                            <feMergeNode in="shadow" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                    
+                    <linearGradient id="highlightGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:white;stop-opacity:0.3" />
+                        <stop offset="100%" style="stop-color:white;stop-opacity:0" />
                     </linearGradient>
+                    
+                    <!-- Animated pulse effect -->
+                    <animate xlink:href="#torsoGradient" attributeName="fy" from="40%" to="50%" dur="3s" repeatCount="indefinite" />
+                    
                     <style>
-                      /* Define stroke styles here for cleaner SVG */
-                      .body-part {
-                        fill: url(#bodyGradient);
-                        stroke: #1c77b3; /* Slightly darker, less saturated blue */
-                        stroke-width: 0.6; /* Thinner stroke */
+                      .torso-part {
+                        fill: url(#torsoGradient);
+                        stroke: #1565c0;
+                        stroke-width: 0.75;
                         stroke-linecap: round;
                         stroke-linejoin: round;
+                        filter: url(#softShadow);
                       }
+                      
+                      .limb-part {
+                        fill: url(#limbGradient);
+                        stroke: #1565c0;
+                        stroke-width: 0.75;
+                        stroke-linecap: round;
+                        stroke-linejoin: round;
+                        filter: url(#softShadow);
+                      }
+                      
                       .skin-part {
                         fill: url(#skinGradient);
-                        stroke: #e67e22; /* Adjusted orange stroke */
-                        stroke-width: 0.4; /* Thinner stroke */
+                        stroke: #ef6c00;
+                        stroke-width: 0.5;
                         stroke-linecap: round;
                         stroke-linejoin: round;
+                        filter: url(#softShadow);
                       }
-                       .face-feature {
-                        fill: #333;
-                        stroke: none;
+                      
+                      .highlight {
+                        fill: url(#highlightGradient);
+                        opacity: 0.4;
                       }
                     </style>
                 </defs>
 
                 <!-- Group for elements that scale horizontally -->
-                <!-- Adjusted transform-origin slightly based on new proportions -->
                 <g id="body-scalable" transform-origin="50 115">
-                    <!-- Torso: Smoother, slightly more defined shape -->
-                    <path id="torso" class="body-part" d="
-                        M 34,55 /* Slightly wider shoulder start */
-                        Q 32,60 31,70 /* Smoother curve to side */
-                        C 30,80 30,110 31,120 /* Gentle curve down */
-                        Q 32,128 38,130 /* Curve into base */
-                        L 62,130 /* Flat base */
-                        Q 68,128 69,120 /* Curve up from base */
-                        C 70,110 70,80 69,70 /* Gentle curve up side */
-                        Q 68,60 66,55 /* Smoother curve to shoulder */
+                    <!-- Torso with more organic shape -->
+                    <path id="torso" class="torso-part" d="
+                        M 35,55
+                        Q 30,65 30,75
+                        Q 29,95 30,120
+                        C 30,129 38,132 50,132
+                        C 62,132 70,129 70,120
+                        Q 71,95 70,75
+                        Q 70,65 65,55
                         Z
                     "/>
-                    <!-- Arms: More natural curves -->
-                    <path id="arm-left" class="body-part" d="
-                        M 33,62 /* Start slightly lower, attached */
-                        C 26,70 23,85 24,110 /* Outer curve */
-                        Q 25,122 30,123 /* Rounded bottom */
-                        L 33,123
-                        C 33,123 34,100 35,70 /* Inner edge */
-                        Q 35,65 33,62
+                    
+                    <!-- Highlight on torso -->
+                    <path class="highlight" d="
+                        M 40,60
+                        Q 38,70 37,80
+                        Q 40,95 42,110
+                        Q 45,115 50,116
+                        Q 42,114 38,110
+                        Q 36,100 35,85
+                        Q 35,70 40,60
                         Z
                     "/>
-                     <path id="arm-right" class="body-part" d="
-                        M 67,62 /* Start slightly lower, attached */
-                        C 74,70 77,85 76,110 /* Outer curve */
-                        Q 75,122 70,123 /* Rounded bottom */
-                        L 67,123
-                        C 67,123 66,100 65,70 /* Inner edge */
-                        Q 65,65 67,62
+                    
+                    <!-- Arms with improved muscle definition -->
+                    <path id="arm-left" class="limb-part" d="
+                        M 32,65  
+                        C 25,75 20,90 21,115
+                        Q 22,128 28,128
+                        C 30,128 32,127 33,125
+                        C 33,125 34,100 36,70
+                        C 35,67 34,66 32,65
                         Z
                     "/>
-                    <!-- Legs: Smoother, slightly more defined -->
-                     <path id="leg-left" class="body-part" d="
-                        M 38,129 /* Start inner hip */
-                        L 46,129
-                        C 47,140 46,160 45,180 /* Inner curve */
-                        Q 44,195 38,198 /* Inner ankle/foot top */
-                        L 32,198 /* Bottom foot */
-                        Q 28,195 29,185 /* Outer ankle curve */
-                        C 31,160 32,140 36,129 /* Outer curve up to hip */
+                    
+                    <path id="arm-right" class="limb-part" d="
+                        M 68,65  
+                        C 75,75 80,90 79,115
+                        Q 78,128 72,128
+                        C 70,128 68,127 67,125
+                        C 67,125 66,100 64,70
+                        C 65,67 66,66 68,65
                         Z
-                     "/>
-                     <path id="leg-right" class="body-part" d="
-                        M 62,129 /* Start inner hip */
-                        L 54,129
-                        C 53,140 54,160 55,180 /* Inner curve */
-                        Q 56,195 62,198 /* Inner ankle/foot top */
-                        L 68,198 /* Bottom foot */
-                        Q 72,195 71,185 /* Outer ankle curve */
-                        C 69,160 68,140 64,129 /* Outer curve up to hip */
+                    "/>
+                    
+                    <!-- Legs with better muscle contours -->
+                    <path id="leg-left" class="limb-part" d="
+                        M 35,130
+                        C 30,142 27,160 28,190
+                        Q 30,198 40,198
+                        C 42,198 44,197 45,196
+                        C 45,196 46,170 48,150
+                        Q 48,140 45,132
+                        C 42,130 38,130 35,130
                         Z
-                     "/>
+                    "/>
+                    
+                    <path id="leg-right" class="limb-part" d="
+                        M 65,130
+                        C 70,142 73,160 72,190
+                        Q 70,198 60,198
+                        C 58,198 56,197 55,196
+                        C 55,196 54,170 52,150
+                        Q 52,140 55,132
+                        C 58,130 62,130 65,130
+                        Z
+                    "/>
+                    
+                    <!-- Highlights for arms and legs -->
+                    <path class="highlight" d="
+                        M 29,70
+                        C 26,80 24,100 26,115
+                        Q 27,100 30,80
+                        Z
+                    "/>
+                    
+                    <path class="highlight" d="
+                        M 71,70
+                        C 74,80 76,100 74,115
+                        Q 73,100 70,80
+                        Z
+                    "/>
                 </g>
 
-                <!-- Head group - does not scale -->
-                 <g id="head">
-                    <!-- Neck - Slightly adjusted -->
-                    <rect x="46" y="49" width="8" height="8" class="skin-part" rx="2" ry="2"/>
-                    <!-- Head Shape - Slightly more refined ellipse -->
-                    <ellipse cx="50" cy="35" rx="16" ry="19" class="skin-part"/>
-                     <!-- Face Features - Subtle adjustments -->
-                     <ellipse cx="44" cy="34" rx="1.2" ry="2.2" class="face-feature" /> <!-- Eyes -->
-                     <ellipse cx="56" cy="34" rx="1.2" ry="2.2" class="face-feature" />
-                     <path d="M 46 43 Q 50 45.5 54 43" stroke="#555" stroke-width="0.8" fill="none"/> <!-- Slightly adjusted smile -->
-                 </g>
-
+                <!-- Head group with improved details -->
+                <g id="head">
+                    <!-- Neck -->
+                    <path class="skin-part" d="
+                        M 45,48
+                        Q 44,54 45,58
+                        L 55,58
+                        Q 56,54 55,48
+                        Q 50,46 45,48
+                        Z
+                    "/>
+                    
+                    <!-- Head Shape with more detail -->
+                    <ellipse cx="50" cy="35" rx="18" ry="20" class="skin-part"/>
+                    
+                    <!-- Hair -->
+                    <path d="
+                        M 32,35
+                        Q 30,25 35,20
+                        Q 42,15 50,15
+                        Q 58,15 65,20
+                        Q 70,25 68,35
+                        Q 65,30 62,28
+                        Q 56,24 50,24
+                        Q 44,24 38,28
+                        Q 35,30 32,35
+                        Z
+                    " fill="#3e2723" stroke="#291b16" stroke-width="0.5"/>
+                    
+                    <!-- Face Features -->
+                    <ellipse cx="43" cy="33" rx="2" ry="2.5" fill="#3e2723" /> <!-- Eyes -->
+                    <ellipse cx="57" cy="33" rx="2" ry="2.5" fill="#3e2723" />
+                    
+                    <!-- Eye highlights -->
+                    <circle cx="42.5" cy="32.5" r="0.8" fill="white" opacity="0.7"/>
+                    <circle cx="56.5" cy="32.5" r="0.8" fill="white" opacity="0.7"/>
+                    
+                    <!-- Eyebrows -->
+                    <path d="M 39,29 Q 43,27 47,29" stroke="#3e2723" stroke-width="1" fill="none"/>
+                    <path d="M 53,29 Q 57,27 61,29" stroke="#3e2723" stroke-width="1" fill="none"/>
+                    
+                    <!-- Nose -->
+                    <path d="M 50,36 Q 51,40 50,41 Q 49,40 50,36" fill="#ffb74d" stroke="#ef6c00" stroke-width="0.3"/>
+                    
+                    <!-- Mouth with subtle smile -->
+                    <path d="M 45,45 Q 50,48 55,45" stroke="#d84315" stroke-width="0.7" fill="none"/>
+                    
+                    <!-- Subtle facial contours -->
+                    <path d="M 40,38 Q 45,45 50,45 Q 55,45 60,38" fill="none" stroke="#ef6c00" stroke-width="0.3" opacity="0.5"/>
+                    
+                    <!-- Cheek highlights -->
+                    <path class="highlight" d="M 37,36 Q 40,40 38,44" stroke="none"/>
+                    <path class="highlight" d="M 63,36 Q 60,40 62,44" stroke="none"/>
+                </g>
             </svg>
         </div>
         <div class="controls">
