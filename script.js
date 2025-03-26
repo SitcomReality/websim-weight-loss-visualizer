@@ -5,10 +5,28 @@ const currentWeightInput = document.getElementById('currentWeight');
 const bodyScalableGroup = document.getElementById('body-scalable');
 const percentageChangeDisplay = document.getElementById('percentageChange');
 const humanSvg = document.getElementById('human-svg');
+const visualizer = document.querySelector('.visualizer');
 
 // Initial values from config
 startWeightInput.value = INITIAL_START_WEIGHT;
 currentWeightInput.value = INITIAL_CURRENT_WEIGHT;
+
+// Create sparkle effect
+function createSparkles() {
+    for (let i = 0; i < 10; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${Math.random() * 100}%`;
+        sparkle.style.animationDelay = `${Math.random() * 2}s`;
+        visualizer.appendChild(sparkle);
+    }
+}
+
+// Add floating animation to the avatar
+function floatingAnimation() {
+    humanSvg.style.animation = 'float 4s ease-in-out infinite';
+}
 
 // Add subtle breathing animation to the avatar
 function breathingAnimation() {
@@ -60,7 +78,12 @@ function updateVisualization() {
     // Add animation based on weight change
     if (percentageChange < 0) {
         percentageChangeDisplay.style.animation = 'pulseGlow 2s infinite';
-        percentageChangeDisplay.style.color = '#4fc3f7';
+        percentageChangeDisplay.style.color = '#ff69b4';
+        
+        // Add extra sparkles for weight loss
+        if (percentageChange <= -5) {
+            createSparkles();
+        }
     } else if (percentageChange > 0) {
         percentageChangeDisplay.style.animation = 'none';
         percentageChangeDisplay.style.color = '#ff9800';
@@ -80,7 +103,7 @@ function updateVisualization() {
     }
 
     // Calculate scale factor based on percentage change
-    let scaleFactor = 1 + (percentageChange / 100);
+    let scaleFactor = 1 + (percentageChange / 100) * 0.5; // Scale at half the percentage for more realistic look
 
     // Clamp the scale factor within reasonable limits defined in config
     scaleFactor = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scaleFactor));
@@ -100,8 +123,10 @@ function updateVisualization() {
 startWeightInput.addEventListener('input', updateVisualization);
 currentWeightInput.addEventListener('input', updateVisualization);
 
-// Initial calculation and start breathing animation
+// Initial calculation and start animations
 document.addEventListener('DOMContentLoaded', () => {
     updateVisualization();
     breathingAnimation();
+    floatingAnimation();
+    createSparkles();
 });

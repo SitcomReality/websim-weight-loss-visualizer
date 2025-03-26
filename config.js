@@ -6,6 +6,5 @@ export const INITIAL_CURRENT_WEIGHT = 100;
 
 // Minimum and Maximum scale factors for the SVG visualization
 // Prevents the SVG from becoming too small or excessively large
-export const MIN_SCALE = 0.5; // Represents 50% of original size (significant weight loss)
-export const MAX_SCALE = 1.5; // Represents 150% of original size (significant weight gain)
-
+export const MIN_SCALE = 0.7; // Represents 70% of original size (significant weight loss)
+export const MAX_SCALE = 1.3; // Represents 130% of original size (significant weight gain)
