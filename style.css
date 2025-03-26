@@ -44,9 +44,8 @@ h1 {
 }
 
 #body-scalable {
-    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-    /* transform-origin is set in the SVG's <g> tag, can also be set here: */
-    /* transform-origin: 50% 50%; */ /* Center of the body group's bounding box, might need tweaking */
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    /* transform-origin is set in the SVG's <g> tag */
 }
 
 #torso, #arm-left, #arm-right, #leg-left, #leg-right {

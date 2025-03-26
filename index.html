@@ -15,38 +15,97 @@
         <div class="visualizer">
             <svg id="human-svg" viewBox="0 0 100 200" preserveAspectRatio="xMidYMid meet">
                 <defs>
-                    <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color:#a0d4f0;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#4aa6e2;stop-opacity:1" />
+                    <!-- Updated Gradients for a smoother look -->
+                    <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#64b5f6;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#42a5f5;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#64b5f6;stop-opacity:1" />
                     </linearGradient>
-                    <linearGradient id="headGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                     <linearGradient id="skinGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" style="stop-color:#ffe0b2;stop-opacity:1" />
                         <stop offset="100%" style="stop-color:#ffcc80;stop-opacity:1" />
                     </linearGradient>
+                    <style>
+                      /* Define stroke styles here for cleaner SVG */
+                      .body-part {
+                        fill: url(#bodyGradient);
+                        stroke: #1e88e5; /* Darker blue stroke */
+                        stroke-width: 0.75;
+                        stroke-linecap: round;
+                        stroke-linejoin: round;
+                      }
+                      .skin-part {
+                        fill: url(#skinGradient);
+                        stroke: #fb8c00; /* Darker orange stroke */
+                        stroke-width: 0.5;
+                        stroke-linecap: round;
+                        stroke-linejoin: round;
+                      }
+                    </style>
                 </defs>
 
                 <!-- Group for elements that scale horizontally -->
-                <g id="body-scalable" transform-origin="50 125">
-                    <!-- Torso -->
-                    <rect id="torso" x="30" y="55" width="40" height="70" rx="5" ry="5" fill="url(#bodyGradient)" stroke="#0277bd" stroke-width="1"/>
-                    <!-- Arms -->
-                    <rect id="arm-left" x="20" y="60" width="10" height="60" rx="3" ry="3" fill="url(#bodyGradient)" stroke="#0277bd" stroke-width="1"/>
-                    <rect id="arm-right" x="70" y="60" width="10" height="60" rx="3" ry="3" fill="url(#bodyGradient)" stroke="#0277bd" stroke-width="1"/>
-                    <!-- Legs -->
-                    <rect id="leg-left" x="32" y="125" width="15" height="70" rx="3" ry="3" fill="url(#bodyGradient)" stroke="#0277bd" stroke-width="1"/>
-                    <rect id="leg-right" x="53" y="125" width="15" height="70" rx="3" ry="3" fill="url(#bodyGradient)" stroke="#0277bd" stroke-width="1"/>
+                <!-- Adjusted transform-origin slightly based on new proportions -->
+                <g id="body-scalable" transform-origin="50 115">
+                    <!-- Torso (Path instead of Rect) -->
+                    <path id="torso" class="body-part" d="
+                        M 35,55
+                        Q 30,65 30,75
+                        L 30,120
+                        C 30,125 35,130 50,130
+                        C 65,130 70,125 70,120
+                        L 70,75
+                        Q 70,65 65,55
+                        Z
+                    "/>
+                    <!-- Arms (Paths instead of Rects) - positioned slightly overlapping torso -->
+                    <path id="arm-left" class="body-part" d="
+                        M 32,65  /* Start near shoulder */
+                        C 25,75 22,90 23,115 /* Curve outward then inward */
+                        Q 24,125 28,125 /* Rounded end */
+                        L 33,125 /* Flat part connecting? Let's adjust this */
+                        C 33,125 34,100 36,70 /* Inner edge back towards torso */
+                        Z
+                    "/>
+                     <path id="arm-right" class="body-part" d="
+                        M 68,65  /* Start near shoulder */
+                        C 75,75 78,90 77,115 /* Curve outward then inward */
+                        Q 76,125 72,125 /* Rounded end */
+                        L 67,125
+                        C 67,125 66,100 64,70 /* Inner edge back towards torso */
+                        Z
+                    "/>
+                    <!-- Legs (Paths instead of Rects) -->
+                     <path id="leg-left" class="body-part" d="
+                        M 35,128 /* Start near hip */
+                        C 30,140 28,160 30,190 /* Outer curve */
+                        Q 32,198 40,198 /* Rounded bottom */
+                        L 45,198
+                        C 45,198 46,170 48,150 /* Inner curve */
+                        L 48, 130 /* Connect inner top */
+                        Z
+                     "/>
+                     <path id="leg-right" class="body-part" d="
+                        M 65,128 /* Start near hip */
+                        C 70,140 72,160 70,190 /* Outer curve */
+                        Q 68,198 60,198 /* Rounded bottom */
+                        L 55,198
+                        C 55,198 54,170 52,150 /* Inner curve */
+                        L 52, 130 /* Connect inner top */
+                        Z
+                     "/>
                 </g>
 
                 <!-- Head group - does not scale -->
                  <g id="head">
                     <!-- Neck -->
-                    <rect x="45" y="45" width="10" height="10" fill="url(#headGradient)" stroke="#bcaaa4" stroke-width="0.5"/>
+                    <rect x="45" y="48" width="10" height="10" class="skin-part" rx="2" ry="2"/>
                     <!-- Head Shape -->
-                    <circle cx="50" cy="30" r="20" fill="url(#headGradient)" stroke="#bcaaa4" stroke-width="1"/>
+                    <ellipse cx="50" cy="35" rx="18" ry="20" class="skin-part"/>
                      <!-- Simple Face Features (Optional) -->
-                     <circle cx="43" cy="28" r="2" fill="#555" />
-                     <circle cx="57" cy="28" r="2" fill="#555" />
-                     <path d="M 45 38 Q 50 42 55 38" stroke="#555" stroke-width="1" fill="none"/>
+                     <ellipse cx="43" cy="33" rx="1.5" ry="2.5" fill="#444" /> <!-- Slightly larger eyes -->
+                     <ellipse cx="57" cy="33" rx="1.5" ry="2.5" fill="#444" />
+                     <path d="M 45 42 Q 50 45 55 42" stroke="#666" stroke-width="1" fill="none"/> <!-- Adjusted smile -->
                  </g>
 
             </svg>
