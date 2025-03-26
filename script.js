@@ -2,9 +2,7 @@ import { INITIAL_START_WEIGHT, INITIAL_CURRENT_WEIGHT, MIN_SCALE, MAX_SCALE } fr
 
 const startWeightInput = document.getElementById('startWeight');
 const currentWeightInput = document.getElementById('currentWeight');
-const bodyScalableGroup = document.getElementById('body-scalable');
 const percentageChangeDisplay = document.getElementById('percentageChange');
-const humanSvg = document.getElementById('human-svg');
 const visualizer = document.querySelector('.visualizer');
 
 // Initial values from config
@@ -32,11 +30,17 @@ function createSparkles() {
 
 // Add floating animation to the avatar
 function floatingAnimation() {
-    humanSvg.style.animation = 'float 4s ease-in-out infinite';
+    const humanSvg = document.getElementById('human-svg');
+    if (humanSvg) {
+        humanSvg.style.animation = 'float 4s ease-in-out infinite';
+    }
 }
 
 // Add subtle breathing animation to the avatar
 function breathingAnimation() {
+    const bodyScalableGroup = document.getElementById('body-scalable');
+    if (!bodyScalableGroup) return;
+    
     let scale = 1;
     let increasing = true;
     const breathe = () => {
@@ -62,6 +66,9 @@ function breathingAnimation() {
 }
 
 function updateVisualization() {
+    const bodyScalableGroup = document.getElementById('body-scalable');
+    if (!bodyScalableGroup) return;
+    
     let startWeight = parseFloat(startWeightInput.value);
     let currentWeight = parseFloat(currentWeightInput.value);
     let isValid = true;
@@ -122,9 +129,39 @@ function updateVisualization() {
     const scaleY = scaleYMatch ? parseFloat(scaleYMatch[1]) : 1;
 
     // Apply the transformation preserving the breathing animation
-    if (bodyScalableGroup) {
-        bodyScalableGroup.setAttribute('transform', `scaleX(${scaleFactor}) scaleY(${scaleY})`);
-    }
+    bodyScalableGroup.setAttribute('transform', `scaleX(${scaleFactor}) scaleY(${scaleY})`);
+    
+    // Update fat distribution areas based on weight change
+    updateFatAreas(percentageChange);
+}
+
+// New function to specifically update the fat distribution areas
+function updateFatAreas(percentageChange) {
+    // Scale factor specifically for fat areas (more dramatic than overall body)
+    let fatScaleFactor = 1 + (percentageChange / 100) * 0.8; // More dramatic scale for fat
+    fatScaleFactor = Math.max(0.5, Math.min(1.5, fatScaleFactor));
+    
+    // Get all fat area elements
+    const fatAreas = document.querySelectorAll('.fat-area');
+    
+    fatAreas.forEach(area => {
+        // Get original dimensions
+        const originalRx = parseFloat(area.getAttribute('rx'));
+        const originalRy = parseFloat(area.getAttribute('ry'));
+        
+        // Apply scaling to the fat areas
+        area.setAttribute('rx', originalRx * fatScaleFactor);
+        area.setAttribute('ry', originalRy * fatScaleFactor);
+        
+        // Adjust opacity based on weight change
+        if (percentageChange < 0) {
+            // Reduce opacity for weight loss
+            area.style.opacity = Math.max(0.1, 0.7 * fatScaleFactor);
+        } else {
+            // Increase opacity for weight gain
+            area.style.opacity = Math.min(0.9, 0.7 * fatScaleFactor);
+        }
+    });
 }
 
 // Event listeners for input changes
@@ -133,8 +170,11 @@ currentWeightInput.addEventListener('input', updateVisualization);
 
 // Initial calculation and start animations
 document.addEventListener('DOMContentLoaded', () => {
-    updateVisualization();
-    breathingAnimation();
-    floatingAnimation();
-    createSparkles();
+    // Delay to ensure the avatar.js has time to create the elements
+    setTimeout(() => {
+        updateVisualization();
+        breathingAnimation();
+        floatingAnimation();
+        createSparkles();
+    }, 100);
 });
