@@ -2,7 +2,8 @@ import { INITIAL_START_WEIGHT, INITIAL_CURRENT_WEIGHT, MIN_SCALE, MAX_SCALE } fr
 
 const startWeightInput = document.getElementById('startWeight');
 const currentWeightInput = document.getElementById('currentWeight');
-const humanSvg = document.getElementById('human-svg');
+// const humanSvg = document.getElementById('human-svg'); // No longer needed for scaling
+const bodyScalableGroup = document.getElementById('body-scalable'); // Get the group to scale
 const percentageChangeDisplay = document.getElementById('percentageChange');
 
 // Initial values from config
@@ -17,13 +18,11 @@ function updateVisualization() {
     // Use initial values if inputs are empty or invalid (NaN)
     if (isNaN(startWeight) || startWeight <= 0) {
         startWeight = INITIAL_START_WEIGHT;
-        // Optionally indicate invalid input visually, though placeholder/default works
-        isValid = false;
+        isValid = false; // Mark as potentially invalid for internal logic, though we default
     }
     if (isNaN(currentWeight) || currentWeight < 0) { // Current weight can be 0
         currentWeight = INITIAL_CURRENT_WEIGHT;
-        // Optionally indicate invalid input visually
-        isValid = false;
+        isValid = false; // Mark as potentially invalid for internal logic
     }
 
     // Calculate percentage change
@@ -31,28 +30,37 @@ function updateVisualization() {
 
     // Update display
     percentageChangeDisplay.textContent = `${percentageChange.toFixed(1)}%`;
-    percentageChangeDisplay.classList.remove('invalid'); // Remove invalid class if previously set
+    percentageChangeDisplay.classList.remove('invalid');
 
-    // Handle invalid start weight specifically for display
-    if (startWeight <= 0) {
-        percentageChangeDisplay.textContent = 'Invalid Start Weight';
+    // Handle invalid start weight specifically for display and reset
+    if (startWeight <= 0 || isNaN(startWeight)) { // Check NaN again for safety
+        percentageChangeDisplay.textContent = 'Invalid Start';
         percentageChangeDisplay.classList.add('invalid');
-        humanSvg.style.transform = `scaleX(1)`; // Reset horizontal scale
-        return;
+        if (bodyScalableGroup) {
+            bodyScalableGroup.style.transform = `scaleX(1)`; // Reset scale
+        }
+        return; // Stop further processing
+    }
+    // Also handle potentially invalid current weight for display (optional)
+    if (currentWeight < 0 || isNaN(currentWeight)) {
+        // You might want to show a specific message or just rely on the default value calculation
+        // For now, we let it proceed with the default value if NaN/negative
     }
 
 
     // Calculate scale factor based on percentage change
     // Scale factor of 1 represents the starting weight.
-    // Increase/decrease scale relative to the change.
     let scaleFactor = 1 + (percentageChange / 100);
 
     // Clamp the scale factor within reasonable limits defined in config
     scaleFactor = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scaleFactor));
 
-    // Apply the horizontal scale transformation (scaleX) to the SVG
-    // This changes the width without changing the height, simulating fat gain/loss
-    humanSvg.style.transform = `scaleX(${scaleFactor})`;
+    // Apply the horizontal scale transformation (scaleX) ONLY to the body-scalable group
+    if (bodyScalableGroup) {
+         bodyScalableGroup.style.transform = `scaleX(${scaleFactor})`;
+    } else {
+        console.error("Element with ID 'body-scalable' not found.");
+    }
 }
 
 // Event listeners for input changes
