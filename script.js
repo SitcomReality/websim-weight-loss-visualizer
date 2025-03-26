@@ -37,7 +37,7 @@ function updateVisualization() {
     if (startWeight <= 0) {
         percentageChangeDisplay.textContent = 'Invalid Start Weight';
         percentageChangeDisplay.classList.add('invalid');
-        humanSvg.style.transform = `scale(1)`; // Reset scale
+        humanSvg.style.transform = `scaleX(1)`; // Reset horizontal scale
         return;
     }
 
@@ -45,15 +45,14 @@ function updateVisualization() {
     // Calculate scale factor based on percentage change
     // Scale factor of 1 represents the starting weight.
     // Increase/decrease scale relative to the change.
-    // We'll apply a non-linear mapping for potentially better visual feel,
-    // but let's stick to linear for now and apply uniform scaling.
     let scaleFactor = 1 + (percentageChange / 100);
 
     // Clamp the scale factor within reasonable limits defined in config
     scaleFactor = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scaleFactor));
 
-    // Apply the uniform scale transformation to the SVG
-    humanSvg.style.transform = `scale(${scaleFactor})`;
+    // Apply the horizontal scale transformation (scaleX) to the SVG
+    // This changes the width without changing the height, simulating fat gain/loss
+    humanSvg.style.transform = `scaleX(${scaleFactor})`;
 }
 
 // Event listeners for input changes

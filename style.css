@@ -37,19 +37,18 @@ h1 {
 }
 
 #human-svg {
-    width: 80%; 
+    width: 80%;
     height: auto;
-    max-height: 95%; 
-    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); 
-    transform-origin: center bottom; 
-    display: block; 
-    margin: 0 auto; 
+    max-height: 95%;
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transform-origin: center center;
+    display: block;
+    margin: 0 auto;
 }
 
 #human-body {
-    fill: #4fc3f7; 
-    stroke: #0288d1; 
-    stroke-width: 1.5;
+    stroke: #0288d1;
+    stroke-width: 1;
 }
 
 .controls {
