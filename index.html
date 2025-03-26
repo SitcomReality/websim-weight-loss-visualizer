@@ -1,0 +1,52 @@
+<html>
+<head>
+    <title>Weight Loss Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Weight Loss Visualizer</h1>
+        <div class="visualizer">
+            <svg id="human-svg" viewBox="0 0 100 200">
+                <!-- Basic human shape -->
+                <path id="human-body" d="M 50,20 
+                          C 40,20 30,30 30,40 
+                            30,60 40,70 50,70 
+                            60,70 70,60 70,40 
+                            70,30 60,20 50,20 Z
+                          M 50,70
+                          L 50,130
+                          C 40,130 30,140 30,160
+                            30,180 40,190 50,190
+                            60,190 70,180 70,160
+                            70,140 60,130 50,130 Z
+                          M 50,130
+                          L 30,180 
+                          M 50,130
+                          L 70,180
+                          M 50,70
+                          L 20,100
+                          M 50,70
+                          L 80,100" 
+                      fill="lightblue" stroke="black" stroke-width="1" />
+            </svg>
+        </div>
+        <div class="controls">
+            <label for="startWeight">Starting Weight (kg):</label>
+            <input type="number" id="startWeight" value="100">
+            <label for="currentWeight">Current Weight (kg):</label>
+            <input type="number" id="currentWeight" value="100">
+            <p>Percentage Change: <span id="percentageChange">0%</span></p>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="config.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
