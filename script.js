@@ -13,12 +13,19 @@ currentWeightInput.value = INITIAL_CURRENT_WEIGHT;
 
 // Create sparkle effect
 function createSparkles() {
-    for (let i = 0; i < 10; i++) {
+    // Clear existing sparkles first
+    const existingSparkles = visualizer.querySelectorAll('.sparkle');
+    existingSparkles.forEach(sparkle => sparkle.remove());
+    
+    // Create new sparkles
+    for (let i = 0; i < 15; i++) {
         const sparkle = document.createElement('div');
         sparkle.classList.add('sparkle');
         sparkle.style.left = `${Math.random() * 100}%`;
         sparkle.style.top = `${Math.random() * 100}%`;
         sparkle.style.animationDelay = `${Math.random() * 2}s`;
+        sparkle.style.width = `${5 + Math.random() * 5}px`;
+        sparkle.style.height = sparkle.style.width;
         visualizer.appendChild(sparkle);
     }
 }
@@ -42,11 +49,12 @@ function breathingAnimation() {
         }
         
         // Apply subtle vertical scale but maintain horizontal weight scale
-        const currentTransform = bodyScalableGroup.style.transform;
+        const currentTransform = bodyScalableGroup.getAttribute('transform') || '';
+        // Extract the current scaleX value if it exists
         const scaleXMatch = currentTransform.match(/scaleX\(([^)]+)\)/);
         const scaleX = scaleXMatch ? parseFloat(scaleXMatch[1]) : 1;
         
-        bodyScalableGroup.style.transform = `scaleX(${scaleX}) scaleY(${scale})`;
+        bodyScalableGroup.setAttribute('transform', `scaleX(${scaleX}) scaleY(${scale})`);
         requestAnimationFrame(breathe);
     };
     
@@ -97,7 +105,7 @@ function updateVisualization() {
         percentageChangeDisplay.classList.add('invalid');
         percentageChangeDisplay.style.animation = 'none';
         if (bodyScalableGroup) {
-            bodyScalableGroup.style.transform = `scaleX(1) scaleY(1)`;
+            bodyScalableGroup.setAttribute('transform', 'scaleX(1) scaleY(1)');
         }
         return;
     }
@@ -109,13 +117,13 @@ function updateVisualization() {
     scaleFactor = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scaleFactor));
 
     // Get current Y scale (for breathing)
-    const currentTransform = bodyScalableGroup.style.transform;
+    const currentTransform = bodyScalableGroup.getAttribute('transform') || '';
     const scaleYMatch = currentTransform.match(/scaleY\(([^)]+)\)/);
     const scaleY = scaleYMatch ? parseFloat(scaleYMatch[1]) : 1;
 
     // Apply the transformation preserving the breathing animation
     if (bodyScalableGroup) {
-         bodyScalableGroup.style.transform = `scaleX(${scaleFactor}) scaleY(${scaleY})`;
+        bodyScalableGroup.setAttribute('transform', `scaleX(${scaleFactor}) scaleY(${scaleY})`);
     }
 }
 

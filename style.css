@@ -6,6 +6,8 @@ body {
     min-height: 100vh;
     background: linear-gradient(135deg, #2c3e50, #4a569d, #2c3e50);
     color: #e0e0e0;
+    margin: 0;
+    padding: 0;
 }
 
 .container {

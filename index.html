@@ -15,24 +15,30 @@
         <div class="visualizer">
             <svg id="human-svg" viewBox="0 0 100 200" preserveAspectRatio="xMidYMid meet">
                 <defs>
-                    <!-- Cute Gradients -->
+                    <!-- Enhanced Gradients -->
                     <radialGradient id="torsoGradient" cx="50%" cy="60%" r="80%" fx="50%" fy="40%">
-                        <stop offset="0%" style="stop-color:#ffb6c1;stop-opacity:1" />
-                        <stop offset="40%" style="stop-color:#ff69b4;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#ff1493;stop-opacity:1" />
+                        <stop offset="0%" style="stop-color:#ffd1dc;stop-opacity:1" />
+                        <stop offset="40%" style="stop-color:#ff8eb2;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff69b4;stop-opacity:1" />
                     </radialGradient>
                     
                     <linearGradient id="limbGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#ffb6c1;stop-opacity:1" />
-                        <stop offset="50%" style="stop-color:#ff69b4;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#ff1493;stop-opacity:1" />
+                        <stop offset="0%" style="stop-color:#ffd1dc;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ff8eb2;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff69b4;stop-opacity:1" />
                     </linearGradient>
                     
                     <radialGradient id="skinGradient" cx="50%" cy="50%" r="90%" fx="30%" fy="30%">
-                        <stop offset="0%" style="stop-color:#ffefd5;stop-opacity:1" />
-                        <stop offset="60%" style="stop-color:#ffe4c4;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#ffebcd;stop-opacity:1" />
+                        <stop offset="0%" style="stop-color:#fff0db;stop-opacity:1" />
+                        <stop offset="60%" style="stop-color:#ffe6cd;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffd8b1;stop-opacity:1" />
                     </radialGradient>
+                    
+                    <linearGradient id="hairGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffccdd;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ffb6c1;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff9eb5;stop-opacity:1" />
+                    </linearGradient>
                     
                     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
                         <feGaussianBlur stdDeviation="2" result="blur" />
@@ -51,15 +57,20 @@
                         </feMerge>
                     </filter>
                     
+                    <filter id="clothTexture" x="0%" y="0%" width="100%" height="100%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.1" numOctaves="2" seed="5" result="noise"/>
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+                    </filter>
+                    
                     <linearGradient id="blushGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#ffb6c1;stop-opacity:0.3" />
-                        <stop offset="100%" style="stop-color:#ffb6c1;stop-opacity:0" />
+                        <stop offset="0%" style="stop-color:#ff8eb2;stop-opacity:0.4" />
+                        <stop offset="100%" style="stop-color:#ff8eb2;stop-opacity:0" />
                     </linearGradient>
 
                     <style>
                       .torso-part {
                         fill: url(#torsoGradient);
-                        stroke: #ff1493;
+                        stroke: #ff69b4;
                         stroke-width: 0.75;
                         stroke-linecap: round;
                         stroke-linejoin: round;
@@ -68,7 +79,7 @@
                       
                       .limb-part {
                         fill: url(#limbGradient);
-                        stroke: #ff1493;
+                        stroke: #ff69b4;
                         stroke-width: 0.75;
                         stroke-linecap: round;
                         stroke-linejoin: round;
@@ -77,11 +88,25 @@
                       
                       .skin-part {
                         fill: url(#skinGradient);
-                        stroke: #ffa07a;
+                        stroke: #ffb499;
                         stroke-width: 0.5;
                         stroke-linecap: round;
                         stroke-linejoin: round;
                         filter: url(#softShadow);
+                      }
+                      
+                      .hair-part {
+                        fill: url(#hairGradient);
+                        stroke: #ff8eb2;
+                        stroke-width: 0.5;
+                        filter: url(#softShadow);
+                      }
+                      
+                      .cloth-part {
+                        fill: #ff8eb2;
+                        stroke: #ff69b4;
+                        stroke-width: 0.5;
+                        filter: url(#clothTexture);
                       }
                       
                       .highlight {
@@ -91,161 +116,286 @@
 
                       .blush {
                         fill: url(#blushGradient);
-                        opacity: 0.5;
+                        opacity: 0.6;
+                      }
+                      
+                      .shine {
+                        fill: white;
+                        opacity: 0.2;
                       }
                     </style>
                 </defs>
 
                 <!-- Group for elements that scale horizontally -->
-                <g id="body-scalable" transform-origin="50 115">
-                    <!-- Torso with cute proportions -->
+                <g id="body-scalable" transform-origin="50 100">
+                    <!-- Enhanced Torso with more realistic proportions and details -->
                     <path id="torso" class="torso-part" d="
                         M 35,60
-                        Q 32,70 32,80
-                        Q 31,95 32,120
-                        C 32,129 40,135 50,135
-                        C 60,135 68,129 68,120
-                        Q 69,95 68,80
-                        Q 68,70 65,60
+                        C 33,70 32,75 31,85
+                        Q 30,95 30,105
+                        Q 30,115 31,125
+                        C 32,134 40,140 50,140
+                        C 60,140 68,134 69,125
+                        Q 70,115 70,105
+                        Q 70,95 69,85
+                        C 68,75 67,70 65,60
                         Z
                     "/>
                     
-                    <!-- Highlight on torso -->
-                    <path class="highlight" d="
-                        M 40,65
-                        Q 38,75 38,85
-                        Q 40,100 42,115
-                        Q 45,120 50,121
-                        Q 42,119 38,115
-                        Q 36,100 35,85
-                        Q 36,75 40,65
+                    <!-- Back detail -->
+                    <path class="shine" d="
+                        M 35,65 
+                        C 33,75 32,80 31,90
+                        C 33,95 35,100 40,102
+                        C 35,95 34,85 35,65
                         Z
                     "/>
                     
-                    <!-- Arms with cute rounded shapes -->
+                    <!-- Front detail -->
+                    <path class="shine" d="
+                        M 65,65 
+                        C 67,75 68,80 69,90
+                        C 67,95 65,100 60,102
+                        C 65,95 66,85 65,65
+                        Z
+                    "/>
+                    
+                    <!-- Clothing details: Cute dress/top -->
+                    <path class="cloth-part" d="
+                        M 35,80
+                        C 38,85 45,90 50,90
+                        C 55,90 62,85 65,80
+                        L 65,90
+                        C 62,95 55,100 50,100
+                        C 45,100 38,95 35,90
+                        Z
+                    "/>
+                    
+                    <!-- Upper Arms with muscle definition -->
                     <path id="arm-left" class="limb-part" d="
-                        M 33,65  
-                        C 26,75 22,90 23,115
-                        Q 24,125 27,127
-                        C 31,130 35,128 36,125
-                        C 36,125 36,100 37,70
-                        C 36,67 34,66 33,65
+                        M 31,65  
+                        C 26,70 24,80 22,90
+                        C 21,100 20,110 21,120
+                        Q 22,130 25,133
+                        C 29,136 33,134 34,131
+                        C 35,125 36,115 36,105
+                        C 37,95 37,85 38,75
+                        C 38,70 35,67 31,65
+                        Z
+                    "/>
+                    
+                    <!-- Left arm details -->
+                    <path class="shine" d="
+                        M 32,70
+                        C 30,75 28,85 27,95
+                        C 29,97 31,98 32,95
+                        C 33,85 33,75 32,70
                         Z
                     "/>
                     
                     <path id="arm-right" class="limb-part" d="
-                        M 67,65  
-                        C 74,75 78,90 77,115
-                        Q 76,125 73,127
-                        C 69,130 65,128 64,125
-                        C 64,125 64,100 63,70
-                        C 64,67 66,66 67,65
+                        M 69,65  
+                        C 74,70 76,80 78,90
+                        C 79,100 80,110 79,120
+                        Q 78,130 75,133
+                        C 71,136 67,134 66,131
+                        C 65,125 64,115 64,105
+                        C 63,95 63,85 62,75
+                        C 62,70 65,67 69,65
                         Z
                     "/>
                     
-                    <!-- Legs with cute rounded shapes -->
+                    <!-- Right arm details -->
+                    <path class="shine" d="
+                        M 68,70
+                        C 70,75 72,85 73,95
+                        C 71,97 69,98 68,95
+                        C 67,85 67,75 68,70
+                        Z
+                    "/>
+                    
+                    <!-- Enhanced Legs with more definition -->
                     <path id="leg-left" class="limb-part" d="
-                        M 38,135
-                        C 33,145 30,165 31,190
-                        Q 33,198 40,198
-                        C 45,198 47,195 47,192
-                        C 47,192 48,170 49,150
-                        Q 49,140 47,135
-                        C 44,135 40,135 38,135
+                        M 40,140
+                        C 35,145 33,155 31,165
+                        C 30,175 29,185 30,195
+                        Q 32,199 40,199
+                        C 45,199 47,196 47,193
+                        C 46,183 47,173 48,163
+                        C 49,153 50,145 48,140
+                        C 46,140 42,140 40,140
+                        Z
+                    "/>
+                    
+                    <!-- Left leg details -->
+                    <path class="shine" d="
+                        M 34,150
+                        C 33,160 32,170 32,180
+                        C 34,182 36,183 37,180
+                        C 38,170 38,160 37,150
+                        C 36,148 35,148 34,150
                         Z
                     "/>
                     
                     <path id="leg-right" class="limb-part" d="
-                        M 62,135
-                        C 67,145 70,165 69,190
-                        Q 67,198 60,198
-                        C 55,198 53,195 53,192
-                        C 53,192 52,170 51,150
-                        Q 51,140 53,135
-                        C 56,135 60,135 62,135
+                        M 60,140
+                        C 65,145 67,155 69,165
+                        C 70,175 71,185 70,195
+                        Q 68,199 60,199
+                        C 55,199 53,196 53,193
+                        C 54,183 53,173 52,163
+                        C 51,153 50,145 52,140
+                        C 54,140 58,140 60,140
                         Z
                     "/>
                     
-                    <!-- Cute little heart designs -->
-                    <path d="M 45,93 C 42,90 38,92 38,95 C 38,98 42,101 45,98 C 48,101 52,98 52,95 C 52,92 48,90 45,93 Z" 
-                          fill="#ff69b4" stroke="#ff1493" stroke-width="0.5" />
+                    <!-- Right leg details -->
+                    <path class="shine" d="
+                        M 66,150
+                        C 67,160 68,170 68,180
+                        C 66,182 64,183 63,180
+                        C 62,170 62,160 63,150
+                        C 64,148 65,148 66,150
+                        Z
+                    "/>
                     
-                    <path d="M 55,78 C 53,76 50,77 50,79 C 50,81 53,83 55,81 C 57,83 60,81 60,79 C 60,77 57,76 55,78 Z" 
+                    <!-- Cute little accessories -->
+                    <!-- Heart on chest -->
+                    <path d="M 50,100 C 47,97 43,99 43,102 C 43,105 47,108 50,105 C 53,108 57,105 57,102 C 57,99 53,97 50,100 Z" 
                           fill="#ff69b4" stroke="#ff1493" stroke-width="0.5" />
+                          
+                    <!-- Bracelet on left arm -->
+                    <path d="M 24,110 Q 23,112 24,114 Q 26,115 28,114 Q 29,112 28,110 Q 26,109 24,110 Z" 
+                          fill="#ffcc99" stroke="#ffaa88" stroke-width="0.3" />
+                          
+                    <!-- Ankle bracelet -->
+                    <path d="M 33,185 Q 32,187 33,189 Q 35,190 37,189 Q 38,187 37,185 Q 35,184 33,185 Z" 
+                          fill="#ffcc99" stroke="#ffaa88" stroke-width="0.3" />
                 </g>
 
-                <!-- Head group with cute features -->
+                <!-- Head group with detailed features (doesn't scale with weight) -->
                 <g id="head">
-                    <!-- Neck -->
+                    <!-- Enhanced Neck -->
                     <path class="skin-part" d="
                         M 45,48
-                        Q 44,54 45,58
-                        L 55,58
-                        Q 56,54 55,48
+                        Q 43,54 43,58
+                        Q 46,60 50,60
+                        Q 54,60 57,58
+                        Q 57,54 55,48
                         Q 50,46 45,48
                         Z
                     "/>
                     
-                    <!-- Cute round head shape -->
+                    <!-- Enhanced face shape -->
                     <ellipse cx="50" cy="32" rx="19" ry="21" class="skin-part"/>
                     
-                    <!-- Cute fluffy hair -->
-                    <path d="
+                    <!-- Detailed hair with layers -->
+                    <path class="hair-part" d="
                         M 30,35
                         Q 28,25 34,18
                         Q 42,10 50,10
                         Q 58,10 66,18
                         Q 72,25 70,35
-                        Q 69,28 67,24 
-                        Q 62,18 50,18
-                        Q 38,18 33,24
-                        Q 31,28 30,35
+                        C 70,32 69,28 67,24 
+                        C 62,18 55,16 50,16
+                        C 45,16 38,18 33,24
+                        C 31,28 30,32 30,35
                         Z
-                    " fill="#ffcccc" stroke="#ffb6c1" stroke-width="0.5"/>
+                    "/>
                     
+                    <!-- Hair bangs -->
+                    <path class="hair-part" d="
+                        M 40,17
+                        Q 37,20 36,24
+                        Q 36,26 38,26
+                        Q 40,24 40,20
+                        Z
+                    "/>
+                    
+                    <path class="hair-part" d="
+                        M 50,15
+                        Q 48,18 47,22
+                        Q 47,24 49,24
+                        Q 51,22 51,18
+                        Z
+                    "/>
+                    
+                    <path class="hair-part" d="
+                        M 60,17
+                        Q 63,20 64,24
+                        Q 64,26 62,26
+                        Q 60,24 60,20
+                        Z
+                    "/>
+                    
+                    <!-- Hair highlights -->
                     <path d="
                         M 32,28
                         Q 35,22 42,20
                         Q 35,24 32,28
                         Z
-                    " fill="#ffb6c1" stroke="none"/>
+                    " fill="#ffccdd" stroke="none"/>
                     
                     <path d="
                         M 68,28
                         Q 65,22 58,20
                         Q 65,24 68,28
                         Z
-                    " fill="#ffb6c1" stroke="none"/>
+                    " fill="#ffccdd" stroke="none"/>
                     
-                    <!-- Cute anime-style eyes -->
-                    <ellipse cx="43" cy="32" rx="3.5" ry="4" fill="white" stroke="#ffb6c1" stroke-width="0.5" />
-                    <ellipse cx="57" cy="32" rx="3.5" ry="4" fill="white" stroke="#ffb6c1" stroke-width="0.5" />
+                    <!-- Enhanced cute anime-style eyes -->
+                    <ellipse cx="43" cy="32" rx="4.5" ry="5" fill="white" stroke="#ff8eb2" stroke-width="0.5" />
+                    <ellipse cx="57" cy="32" rx="4.5" ry="5" fill="white" stroke="#ff8eb2" stroke-width="0.5" />
+                    
+                    <!-- Detailed irises -->
+                    <ellipse cx="43" cy="31" rx="3" ry="3.5" fill="#ffb6c1" />
+                    <ellipse cx="57" cy="31" rx="3" ry="3.5" fill="#ffb6c1" />
                     
                     <!-- Pupils -->
-                    <ellipse cx="43" cy="31" rx="1.5" ry="2" fill="#ff69b4" />
-                    <ellipse cx="57" cy="31" rx="1.5" ry="2" fill="#ff69b4" />
+                    <ellipse cx="43" cy="31" rx="1.5" ry="2" fill="#ff4081" />
+                    <ellipse cx="57" cy="31" rx="1.5" ry="2" fill="#ff4081" />
                     
-                    <!-- Eye highlights -->
+                    <!-- Enhanced eye highlights -->
                     <circle cx="42" cy="30" r="0.8" fill="white"/>
+                    <circle cx="44" cy="32" r="0.4" fill="white"/>
                     <circle cx="56" cy="30" r="0.8" fill="white"/>
+                    <circle cx="58" cy="32" r="0.4" fill="white"/>
                     
-                    <!-- Cute eyebrows -->
-                    <path d="M 39,26 Q 43,24 47,26" stroke="#ffb6c1" stroke-width="1" fill="none"/>
-                    <path d="M 53,26 Q 57,24 61,26" stroke="#ffb6c1" stroke-width="1" fill="none"/>
+                    <!-- Eyelashes -->
+                    <path d="M 39,28 L 38,27" stroke="#ff8eb2" stroke-width="0.5" fill="none"/>
+                    <path d="M 41,27 L 41,26" stroke="#ff8eb2" stroke-width="0.5" fill="none"/>
+                    <path d="M 45,27 L 46,26" stroke="#ff8eb2" stroke-width="0.5" fill="none"/>
                     
-                    <!-- Cute nose -->
-                    <path d="M 50,36 Q 51,38 50,39 Q 49,38 50,36" fill="#ffb6c1" stroke="#ffb6c1" stroke-width="0.3"/>
+                    <path d="M 53,27 L 54,26" stroke="#ff8eb2" stroke-width="0.5" fill="none"/>
+                    <path d="M 59,27 L 59,26" stroke="#ff8eb2" stroke-width="0.5" fill="none"/>
+                    <path d="M 61,28 L 62,27" stroke="#ff8eb2" stroke-width="0.5" fill="none"/>
                     
-                    <!-- Cute smile -->
-                    <path d="M 45,42 Q 50,46 55,42" stroke="#ff69b4" stroke-width="1" fill="none"/>
+                    <!-- Detailed cute eyebrows -->
+                    <path d="M 39,26 Q 43,24 47,26" stroke="#ff8eb2" stroke-width="1" fill="none"/>
+                    <path d="M 53,26 Q 57,24 61,26" stroke="#ff8eb2" stroke-width="1" fill="none"/>
                     
-                    <!-- Rosy cheeks -->
-                    <ellipse cx="40" cy="38" rx="4" ry="3" class="blush" />
-                    <ellipse cx="60" cy="38" rx="4" ry="3" class="blush" />
+                    <!-- Enhanced nose -->
+                    <path d="M 50,36 Q 51.5,38 50,39 Q 48.5,38 50,36" fill="#ffb6c1" stroke="#ffb6c1" stroke-width="0.3"/>
                     
-                    <!-- Cute little heart accessory -->
-                    <path d="M 50,14 C 48,12 45,13 45,15 C 45,17 48,19 50,17 C 52,19 55,17 55,15 C 55,13 52,12 50,14 Z" 
+                    <!-- Mouth with slight smile and lip definition -->
+                    <path d="M 45,43 Q 50,47 55,43" stroke="#ff4081" stroke-width="1" fill="none"/>
+                    <path d="M 46,43 Q 50,45 54,43" stroke="#ff69b4" stroke-width="0.5" fill="none"/>
+                    
+                    <!-- Enhanced rosy cheeks -->
+                    <ellipse cx="40" cy="38" rx="5" ry="3.5" class="blush" />
+                    <ellipse cx="60" cy="38" rx="5" ry="3.5" class="blush" />
+                    
+                    <!-- Cute hair accessory -->
+                    <path d="M 50,14 C 47,11 44,12 44,14 C 44,16 47,18 50,17 C 53,18 56,16 56,14 C 56,12 53,11 50,14 Z" 
                           fill="#ff69b4" stroke="#ff1493" stroke-width="0.5" />
+                          
+                    <!-- Small star accessory -->
+                    <path d="M 60,15 L 61,17 L 63,17 L 61.5,18.5 L 62,21 L 60,19.5 L 58,21 L 58.5,18.5 L 57,17 L 59,17 Z" 
+                          fill="#ffcc99" stroke="#ffaa88" stroke-width="0.3" />
+                          
+                    <!-- Small facial details -->
+                    <path d="M 52,37 L 53,37" stroke="#ffb6c1" stroke-width="0.3" fill="none"/>
+                    <path d="M 47,37 L 48,37" stroke="#ffb6c1" stroke-width="0.3" fill="none"/>
                 </g>
             </svg>
         </div>
